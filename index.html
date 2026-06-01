@@ -207,10 +207,10 @@
       left: 50%;
       transform: translateX(-50%);
       font-family: "Syne", sans-serif;
-      font-size: 25vw;
+      font-size: 21vw;
       font-weight: 800;
       letter-spacing: -0.06em;
-      color: rgba(28, 28, 30, 0.04);
+      color: rgba(28, 28, 30, 0.03);
       user-select: none;
       pointer-events: none;
       white-space: nowrap;
@@ -219,8 +219,8 @@
     .hero-layout {
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.72fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 400px);
+      gap: 52px;
       align-items: center;
     }
 
@@ -233,11 +233,11 @@
     .hero-title {
       margin-top: 22px;
       font-family: "Syne", sans-serif;
-      font-size: clamp(3.5rem, 6.6vw, 6.9rem);
+      font-size: clamp(3.1rem, 5.5vw, 5.8rem);
       font-weight: 800;
-      line-height: 0.92;
+      line-height: 0.94;
       letter-spacing: -0.06em;
-      max-width: 7.4ch;
+      max-width: 6.6ch;
     }
 
     .hero-line {
@@ -296,7 +296,7 @@
       display: grid;
       gap: 18px;
       justify-self: end;
-      width: min(100%, 390px);
+      width: min(100%, 400px);
     }
 
     .hero-media-note,
@@ -309,7 +309,7 @@
 
     .hero-media-note {
       position: relative;
-      min-height: 410px;
+      min-height: 440px;
       border-radius: var(--radius);
       padding: 0;
       display: grid;
@@ -331,7 +331,7 @@
       z-index: 1;
       display: grid;
       align-content: space-between;
-      min-height: 410px;
+      min-height: 440px;
       padding: 28px;
       background: linear-gradient(180deg, rgba(28, 28, 30, 0.08) 0%, rgba(28, 28, 30, 0.42) 100%);
     }
@@ -565,13 +565,19 @@
 
     .contact-layout {
       display: grid;
-      grid-template-columns: minmax(0, 0.78fr) minmax(280px, 0.52fr) minmax(340px, 0.9fr);
-      gap: 36px;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
+      gap: 48px;
       align-items: start;
     }
 
+    .contact-intro {
+      display: grid;
+      gap: 28px;
+      align-content: start;
+    }
+
     .contact-visual {
-      min-height: 100%;
+      max-width: 420px;
       border-radius: 26px;
       overflow: hidden;
       border: 1px solid var(--line);
@@ -581,23 +587,22 @@
 
     .contact-visual img {
       width: 100%;
-      height: 100%;
-      min-height: 520px;
+      height: 420px;
       object-fit: cover;
     }
 
     .contact-title {
       font-family: "Syne", sans-serif;
-      font-size: clamp(2.6rem, 4.8vw, 5rem);
+      font-size: clamp(2.8rem, 4.6vw, 4.7rem);
       font-weight: 800;
       line-height: 0.94;
       letter-spacing: -0.06em;
-      max-width: 7ch;
+      max-width: 8ch;
     }
 
     .contact-copy {
       margin-top: 22px;
-      max-width: 22rem;
+      max-width: 30rem;
       color: var(--muted);
       line-height: 1.8;
     }
@@ -605,7 +610,7 @@
     .contact-form {
       display: grid;
       gap: 22px;
-      padding: 8px 0 0;
+      padding: 14px 0 0;
     }
 
     .form-field {
@@ -741,7 +746,7 @@
 
       .hero-bg-word {
         top: 16vh;
-        font-size: 34vw;
+        font-size: 30vw;
       }
 
       .hero-title {
@@ -780,6 +785,14 @@
       .hero-media-note,
       .hero-media-overlay {
         min-height: 260px;
+      }
+
+      .contact-visual {
+        max-width: 100%;
+      }
+
+      .contact-visual img {
+        height: 320px;
       }
 
       .footer-meta {
@@ -947,14 +960,16 @@
 
       <section class="contact" id="contato">
         <div class="container contact-layout">
-          <div data-reveal>
-            <p class="eyebrow">Atendimento consultivo</p>
-            <h2 class="contact-title">VAMOS CONSTRUIR JUNTOS?</h2>
-            <p class="contact-copy">Converse com a equipe comercial da ATIVA para comprar, vender, investir ou iniciar uma parceria estrategica.</p>
-          </div>
+          <div class="contact-intro">
+            <div data-reveal>
+              <p class="eyebrow">Atendimento consultivo</p>
+              <h2 class="contact-title">VAMOS CONSTRUIR JUNTOS?</h2>
+              <p class="contact-copy">Converse com a equipe comercial da ATIVA para comprar, vender, investir ou iniciar uma parceria estrategica.</p>
+            </div>
 
-          <div class="contact-visual" data-reveal>
-            <img src="institucional-detalhe.png" alt="Detalhe de acabamento com pedra, metal e madeira">
+            <div class="contact-visual" data-reveal>
+              <img src="institucional-detalhe.png" alt="Detalhe de acabamento com pedra, metal e madeira">
+            </div>
           </div>
 
           <form class="contact-form" data-stagger>
