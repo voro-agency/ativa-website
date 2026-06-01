@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ATIVA - Construtora & Incorporadora</title>
   <meta name="description" content="ATIVA - Construtora & Incorporadora. Empreendimentos premium em Sao Paulo e Grande SP.">
-  <script>
-    document.documentElement.classList.add("js");
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
@@ -694,11 +691,6 @@
       display: none;
     }
 
-    .js [data-reveal],
-    .js [data-stagger] > * {
-      opacity: 0;
-    }
-
     @media (max-width: 1024px) {
       .hero-layout,
       .contact-layout {
@@ -1016,34 +1008,53 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script>
-    gsap.registerPlugin(ScrollTrigger);
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      smoothWheel: true,
-      syncTouch: false,
-      wheelMultiplier: 0.9
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
     const header = document.getElementById("site-header");
-    ScrollTrigger.create({
-      start: "top top-=20",
-      end: "max",
-      onUpdate: (self) => {
-        header.classList.toggle("is-scrolled", self.scroll() > 24);
-      }
-    });
+    const contactForm = document.querySelector(".contact-form");
+    const cursor = document.querySelector(".cursor");
 
-    gsap.utils.toArray("[data-reveal]").forEach((element) => {
-      gsap.fromTo(element,
-        { opacity: 0, y: 60 },
-        {
+    if (contactForm) {
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+    }
+
+    if (header) {
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 24);
+      }, { passive: true });
+    }
+
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      if (window.Lenis) {
+        const lenis = new Lenis({
+          duration: 1.1,
+          smoothWheel: true,
+          syncTouch: false,
+          wheelMultiplier: 0.9
+        });
+
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      if (header) {
+        ScrollTrigger.create({
+          start: "top top-=20",
+          end: "max",
+          onUpdate: (self) => {
+            header.classList.toggle("is-scrolled", self.scroll() > 24);
+          }
+        });
+      }
+
+      gsap.utils.toArray("[data-reveal]").forEach((element) => {
+        gsap.set(element, { opacity: 0, y: 60 });
+        gsap.to(element, {
           opacity: 1,
           y: 0,
           duration: 1,
@@ -1052,15 +1063,13 @@
             trigger: element,
             start: "top 82%"
           }
-        }
-      );
-    });
+        });
+      });
 
-    gsap.utils.toArray("[data-stagger]").forEach((group) => {
-      const items = Array.from(group.children);
-      gsap.fromTo(items,
-        { opacity: 0, yPercent: 30 },
-        {
+      gsap.utils.toArray("[data-stagger]").forEach((group) => {
+        const items = Array.from(group.children);
+        gsap.set(items, { opacity: 0, yPercent: 30 });
+        gsap.to(items, {
           opacity: 1,
           yPercent: 0,
           duration: 1,
@@ -1070,38 +1079,35 @@
             trigger: group,
             start: "top 82%"
           }
-        }
-      );
-    });
-
-    gsap.from(".hero-bg-word", {
-      opacity: 0,
-      scale: 0.94,
-      duration: 1.4,
-      ease: "power3.out"
-    });
-
-    const cursor = document.querySelector(".cursor");
-    const cursorState = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const cursorTarget = { x: cursorState.x, y: cursorState.y };
-
-    window.addEventListener("mousemove", (event) => {
-      cursorTarget.x = event.clientX;
-      cursorTarget.y = event.clientY;
-    });
-
-    gsap.ticker.add(() => {
-      cursorState.x += (cursorTarget.x - cursorState.x) * 0.1;
-      cursorState.y += (cursorTarget.y - cursorState.y) * 0.1;
-      gsap.set(cursor, {
-        x: cursorState.x - 12,
-        y: cursorState.y - 12
+        });
       });
-    });
 
-    document.querySelector(".contact-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-    });
+      gsap.from(".hero-bg-word", {
+        opacity: 0,
+        scale: 0.94,
+        duration: 1.4,
+        ease: "power3.out"
+      });
+
+      if (cursor && window.matchMedia("(min-width: 769px)").matches) {
+        const cursorState = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        const cursorTarget = { x: cursorState.x, y: cursorState.y };
+
+        window.addEventListener("mousemove", (event) => {
+          cursorTarget.x = event.clientX;
+          cursorTarget.y = event.clientY;
+        });
+
+        gsap.ticker.add(() => {
+          cursorState.x += (cursorTarget.x - cursorState.x) * 0.1;
+          cursorState.y += (cursorTarget.y - cursorState.y) * 0.1;
+          gsap.set(cursor, {
+            x: cursorState.x - 12,
+            y: cursorState.y - 12
+          });
+        });
+      }
+    }
   </script>
 </body>
 </html>
