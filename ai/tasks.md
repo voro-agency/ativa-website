@@ -1,5 +1,13 @@
 # Plano vivo
 
+## Correção da primeira dobra — 2026-08-27
+
+- [x] Reproduzir a quebra visual publicada em desktop e mobile.
+- [x] Redimensionar o título principal sem perder hierarquia nem invadir o conteúdo adjacente.
+- [x] Validar a página localmente em desktop e mobile, incluindo overflow e imagens.
+- [x] Publicar e conferir o domínio oficial.
+- [x] Atualizar o estado e o registro da sessão.
+
 ## Evolução comercial — 2026-08-25
 
 - [x] Auditar estrutura, mensagem, ativos e experiência publicada.
